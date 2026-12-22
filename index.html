@@ -37,8 +37,13 @@ button {
     cursor: pointer;
 }
 
+/* REPRODUCTOR DE MÚSICA */
 #wrappedMusic {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .app {
@@ -343,7 +348,15 @@ h3 {
 <body>
 
 <!-- CANCIÓN DEL WRAPPED -->
-<audio id="wrappedMusic" src="sngwrpd.mp3" loop preload="auto"></audio>
+<audio
+    id="wrappedMusic"
+    src="./sngwrpd.mp3"
+    type="audio/mpeg"
+    preload="auto"
+    loop
+    playsinline>
+    Tu navegador no puede reproducir este archivo de audio.
+</audio>
 
 <div class="app">
 
@@ -614,17 +627,33 @@ function showSlide(index) {
     updateProgress();
 }
 
+/* INICIAR EL WRAPPED Y LA CANCIÓN */
 function startWrapped() {
-    // INICIAR LA CANCIÓN AL PRESIONAR EL BOTÓN
     music.volume = 0.5;
-    music.play()
-        .then(() => {
-            musicPlaying = true;
-            updateMusicButton();
-        })
-        .catch(error => {
-            console.log('No se pudo iniciar la música:', error);
-        });
+
+    // play() se ejecuta directamente desde el clic del usuario.
+    const playPromise = music.play();
+
+    if (playPromise !== undefined) {
+        playPromise
+            .then(() => {
+                musicPlaying = true;
+                updateMusicButton();
+                console.log('La música comenzó correctamente ❤️');
+            })
+            .catch(error => {
+                musicPlaying = false;
+                updateMusicButton();
+
+                console.error('Error al reproducir la música:', error);
+
+                alert(
+                    'No se pudo reproducir la canción. ' +
+                    'Verifica que sngwrpd.mp3 esté en la raíz del repositorio ' +
+                    'y que sea un archivo MP3 válido.'
+                );
+            });
+    }
 
     document.getElementById('topActions').style.display = 'block';
     document.getElementById('navigation').style.display = 'flex';
@@ -644,6 +673,7 @@ function previousSlide() {
     }
 }
 
+/* PAUSAR Y REANUDAR LA CANCIÓN */
 function toggleMusic() {
     if (music.paused) {
         music.play()
@@ -651,7 +681,11 @@ function toggleMusic() {
                 musicPlaying = true;
                 updateMusicButton();
             })
-            .catch(error => console.log(error));
+            .catch(error => {
+                musicPlaying = false;
+                updateMusicButton();
+                console.error('Error al reanudar la música:', error);
+            });
     } else {
         music.pause();
         musicPlaying = false;
@@ -663,6 +697,25 @@ function updateMusicButton() {
     document.getElementById('musicButton').textContent =
         music.paused ? '🔇 Música' : '🔊 Música';
 }
+
+/* DIAGNÓSTICO DEL AUDIO */
+music.addEventListener('error', () => {
+    console.error('No se pudo cargar sngwrpd.mp3:', music.error);
+});
+
+music.addEventListener('canplay', () => {
+    console.log('Canción cargada correctamente 🎵');
+});
+
+music.addEventListener('play', () => {
+    musicPlaying = true;
+    updateMusicButton();
+});
+
+music.addEventListener('pause', () => {
+    musicPlaying = false;
+    updateMusicButton();
+});
 
 // Navegación con teclado
 document.addEventListener('keydown', event => {
