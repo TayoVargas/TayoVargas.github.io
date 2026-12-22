@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130d27">
+<title>Our Wrapped 2026 ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --pink: #ff4f91;
+    --orange: #ff8b42;
+    --yellow: #ffe36e;
+    --purple: #9c6bff;
+    --dark: #130d27;
+    --white: #fffafc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+#wrappedMusic {
+    display: none;
+}
+
+.app {
+    width: 100%;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-container {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    gap: 5px;
+}
+
+.progress-segment {
+    height: 4px;
+    flex: 1;
+    border-radius: 10px;
+    background: rgba(255,255,255,.25);
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: white;
+    transition: width .25s ease;
+}
+
+.top-actions {
+    position: absolute;
+    top: 30px;
+    right: 18px;
+    z-index: 25;
+}
+
+.music-button {
+    background: rgba(0,0,0,.25);
+    color: white;
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 9px 13px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    font-size: 13px;
+}
+
+.slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 25px 85px;
+    overflow-y: auto;
+    animation: appear .6s ease;
+}
+
+.slide.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.slide-content {
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    opacity: .8;
+    margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+h1 {
+    font-size: clamp(48px, 13vw, 82px);
+    line-height: .95;
+    font-weight: 700;
+    letter-spacing: -4px;
+}
+
+h2 {
+    font-size: clamp(35px, 9vw, 58px);
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    opacity: .9;
+    max-width: 350px;
+    margin: 18px auto 0;
+}
+
+.highlight {
+    color: var(--yellow);
+}
+
+.big-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(85px, 24vw, 145px);
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -8px;
+}
+
+.photo {
+    width: 100%;
+    max-height: 48vh;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 22px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 18px 50px rgba(0,0,0,.3);
+}
+
+.photo.small {
+    max-height: 36vh;
+}
+
+.event-tag {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,.55);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 5px;
+}
+
+.event-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.no-photo {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.65;
+    opacity: .9;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+.cta {
+    background: white;
+    color: #171024;
+    border: 0;
+    padding: 17px 25px;
+    border-radius: 40px;
+    font-weight: 800;
+    font-size: 14px;
+    margin-top: 30px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    transition: transform .2s;
+}
+
+.cta:active {
+    transform: scale(.95);
+}
+
+.navigation {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 22px;
+    pointer-events: none;
+}
+
+.nav-button {
+    pointer-events: auto;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(0,0,0,.2);
+    color: white;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.nav-button:disabled {
+    opacity: .2;
+    cursor: default;
+}
+
+.slide-counter {
+    font-size: 12px;
+    opacity: .8;
+    font-weight: 700;
+}
+
+.letter {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 22px;
+    padding: 25px;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 14px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.letter strong {
+    color: var(--yellow);
+    font-size: 18px;
+}
+
+.heart {
+    font-size: 45px;
+    margin: 15px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.floating {
+    position: absolute;
+    font-size: 22px;
+    opacity: .6;
+    animation: float 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-18px) rotate(12deg); }
+}
+
+@media (max-height: 700px) {
+    .slide {
+        padding-top: 55px;
+        padding-bottom: 75px;
+    }
+
+    .photo {
+        max-height: 38vh;
+        margin: 12px auto;
+    }
+
+    .photo.small {
+        max-height: 30vh;
+    }
+
+    h2 {
+        font-size: 38px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CANCIÓN DEL WRAPPED -->
+<audio id="wrappedMusic" src="sngwrpd.mp3" loop preload="auto"></audio>
+
+<div class="app">
+
+    <div class="progress-container" id="progressContainer"></div>
+
+    <div class="top-actions" id="topActions" style="display:none">
+        <button class="music-button" id="musicButton" onclick="toggleMusic()">
+            🔊 Música
+        </button>
+    </div>
+
+    <main class="slides">
+
+        <!-- 0. PORTADA -->
+        <section class="slide active" style="background:linear-gradient(145deg,#ff4f91,#9c4dff 65%,#34206b)">
+            <div class="floating" style="top:18%;left:12%">✦</div>
+            <div class="floating" style="top:28%;right:13%;animation-delay:1s">♥</div>
+            <div class="floating" style="bottom:22%;left:17%;animation-delay:2s">✧</div>
+
+            <div class="slide-content">
+                <div class="eyebrow">Una historia de dos</div>
+                <h1>OUR<br><span style="color:#ffe36e">WRAPPED</span><br>2026</h1>
+                <p class="subtitle">
+                    12 meses, un montón de canciones y recuerdos que merecen volver a vivirse.
+                </p>
+                <button class="cta" onclick="startWrapped()">
+                    DESCUBRIR NUESTRO 2026 →
+                </button>
+                <p style="font-size:11px;opacity:.7;margin-top:18px">
+                    Ponte los audífonos. Esta historia tiene soundtrack. ♡
+                </p>
+            </div>
+        </section>
+
+        <!-- 1. FEBRERO -->
+        <section class="slide" style="background:linear-gradient(150deg,#ff8b42,#ff4f91)">
+            <div class="slide-content">
+                <div class="eyebrow">Febrero · Escapadas y canciones</div>
+                <h2>Nos escapamos<br>al <span class="highlight">mar.</span></h2>
+                <img class="photo" src="img/wrpd1.jpg" alt="Nuestro viaje a Acapulco">
+                <div class="event-list">
+                    <span class="event-tag">☀️ Acapulco</span>
+                    <span class="event-tag">🎤 Shakira</span>
+                </div>
+                <p class="description">
+                    Primero la playa, después cantar juntos. Febrero nos recordó que cualquier plan se vuelve especial cuando estamos juntos.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. MARZO -->
+        <section class="slide" style="background:linear-gradient(145deg,#7b35c8,#32146e)">
+            <div class="slide-content">
+                <div class="eyebrow">Marzo · Tercer Vive Latino juntos</div>
+                <h2>La música<br>nos volvió a <span class="highlight">reunir.</span></h2>
+                <img class="photo" src="img/wrpd2.jpg" alt="Vive Latino">
+                <p class="description">
+                    Otro Vive Latino juntos. Más canciones para cantar, más momentos para recordar y otra página en nuestra historia.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. ABRIL -->
+        <section class="slide" style="background:linear-gradient(145deg,#ffb52e,#f45b38)">
+            <div class="slide-content">
+                <div class="eyebrow">Abril · Daaz</div>
+                <h2>Un concierto<br>más para la <span class="highlight">colección.</span></h2>
+                <img class="photo" src="img/wrpd3.jpg" alt="Concierto de Daaz">
+                <span class="event-tag">🎶 Daaz</span>
+                <p class="description">
+                    Porque nunca sobran los conciertos cuando se trata de compartirlos contigo.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. MAYO -->
+        <section class="slide" style="background:linear-gradient(145deg,#e33c68,#7225a8)">
+            <div class="slide-content">
+                <div class="eyebrow">Mayo · Inspector</div>
+                <h2>El ska también<br>es parte de <span class="highlight">nosotros.</span></h2>
+                <img class="photo" src="img/wrpd4.jpg" alt="Concierto de Inspector">
+                <span class="event-tag">🎺 Inspector</span>
+                <p class="description">
+                    Bailar, cantar y guardar otro recuerdo que siempre tendrá su propia canción.
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. JUNIO Y JULIO -->
+        <section class="slide" style="background:linear-gradient(145deg,#168b8c,#164a88)">
+            <div class="slide-content">
+                <div class="eyebrow">Junio + Julio · Nuestro primer Mundial</div>
+                <h2>Un Mundial.<br><span class="highlight">Dos meses.</span><br>Un recuerdo.</h2>
+                <img class="photo" src="img/wrpd5.jpg" alt="Nuestro primer Mundial juntos">
+                <span class="event-tag">⚽ Nuestro primer Mundial juntos</span>
+                <p class="description">
+                    Vivimos nuestro primer Mundial juntos. Y aunque los partidos terminan, hay recuerdos que se quedan para siempre.
+                </p>
+            </div>
+        </section>
+
+        <!-- 6. AGOSTO -->
+        <section class="slide" style="background:linear-gradient(145deg,#9b45d0,#e3448c)">
+            <div class="slide-content">
+                <div class="eyebrow">Agosto · Música por partida doble</div>
+                <h2>Dos conciertos.<br>Mil emociones.</h2>
+                <img class="photo" src="img/wrpd6.jpg" alt="Concierto de Harry Styles">
+                <div class="event-list">
+                    <span class="event-tag">⭐ Harry Styles</span>
+                    <span class="event-tag">🎸 Chingadazo de Kung Fu</span>
+                </div>
+                <p class="description">
+                    Distintos escenarios, distintas canciones y la misma persona a mi lado.
+                </p>
+            </div>
+        </section>
+
+        <!-- 7. SEPTIEMBRE -->
+        <section class="slide" style="background:linear-gradient(145deg,#e83e78,#a11b50)">
+            <div class="slide-content">
+                <div class="eyebrow">Septiembre · Maroon 5</div>
+                <h2>Otra noche<br>para cantar <span class="highlight">juntos.</span></h2>
+                <img class="photo" src="img/wrpd7.jpg" alt="Concierto de Maroon 5">
+                <span class="event-tag">🎤 Maroon 5</span>
+                <p class="description">
+                    Algunas canciones se escuchan diferente cuando tienes a tu persona favorita al lado.
+                </p>
+            </div>
+        </section>
+
+        <!-- 8. OCTUBRE -->
+        <section class="slide" style="background:linear-gradient(145deg,#e47b31,#a52d5e)">
+            <div class="slide-content">
+                <div class="eyebrow">Octubre · Dos estilos, una historia</div>
+                <h2>La playlist<br>no tiene <span class="highlight">límites.</span></h2>
+                <img class="photo" src="img/wrpd8.jpg" alt="Concierto de Hombres G">
+                <div class="event-list">
+                    <span class="event-tag">🎸 Hombres G</span>
+                    <span class="event-tag">🎺 La Arrolladora</span>
+                </div>
+                <p class="description">
+                    De una canción a otra, seguimos acumulando historias que algún día nos encantará recordar.
+                </p>
+            </div>
+        </section>
+
+        <!-- 9. NOVIEMBRE -->
+        <section class="slide" style="background:linear-gradient(145deg,#a43ac5,#5421a1)">
+            <div class="slide-content">
+                <div class="eyebrow">Noviembre · Caligaris</div>
+                <h2>Que nunca<br>nos falte <span class="highlight">celebrar.</span></h2>
+                <img class="photo" src="img/wrpd9.jpg" alt="Concierto de Los Auténticos Caligaris">
+                <span class="event-tag">🎪 Los Auténticos Caligaris</span>
+                <p class="description">
+                    Otra noche, otra banda y otra razón para agradecer que seguimos viviendo todo esto juntos.
+                </p>
+            </div>
+        </section>
+
+        <!-- 10. ESTADÍSTICAS -->
+        <section class="slide" style="background:linear-gradient(145deg,#f04c86,#7c37d4)">
+            <div class="slide-content">
+                <div class="eyebrow">Nuestro resumen musical</div>
+                <h2>2026 en<br><span class="highlight">recuerdos.</span></h2>
+
+                <div style="margin:25px 0">
+                    <div class="big-number">9</div>
+                    <p class="description">fotografías para volver a vivir momentos inolvidables.</p>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px">
+                    <div style="background:#ffffff20;padding:20px;border-radius:18px">
+                        <div style="font-size:42px;font-weight:800">11</div>
+                        <p style="font-size:12px">meses de recuerdos compartidos en esta historia</p>
+                    </div>
+                    <div style="background:#ffffff20;padding:20px;border-radius:18px">
+                        <div style="font-size:42px;font-weight:800">∞</div>
+                        <p style="font-size:12px">momentos que queremos repetir</p>
+                    </div>
+                </div>
+
+                <p class="description" style="margin-top:25px">
+                    Y lo mejor de todo es que todavía nos quedan muchas historias por vivir.
+                </p>
+            </div>
+        </section>
+
+        <!-- 11. CARTA FINAL -->
+        <section class="slide" style="background:linear-gradient(145deg,#21133e,#8b286b)">
+            <div class="slide-content">
+                <div class="eyebrow">Una última canción para cerrar el año</div>
+                <h2>Mi parte<br>favorita eres <span class="highlight">tú.</span></h2>
+
+                <div class="letter">
+                    <strong>Mi amor 💖:</strong>
+                    <br><br>
+                    Si algo me dejó este 2026 es la certeza de que los recuerdos se vuelven mucho más especiales cuando puedo compartirlos contigo.
+                    <br><br>
+                    Fuimos a la playa, cantamos, gritamos en conciertos, vivimos nuestro primer Mundial juntos y encontramos nuevas razones para guardar momentos.
+                    <br><br>
+                    No sé qué canciones estarán en nuestra playlist el próximo año, ni qué lugares nos esperan, ni cuántas fotografías nos faltan por tomar.
+                    <br><br>
+                    Pero sí sé que quiero seguir construyendo esta historia contigo 🥰.
+                    <br><br>
+                    Gracias por formar parte de mi 2026. Por cada aventura, cada risa y cada momento que hizo que este año tuviera algo especial.
+                    <br><br>
+                    Y si pudiera volver a escuchar todo nuestro año una vez más, lo haría sin pensarlo 💖.
+                    <br><br>
+                    Con amor, Tadeo.
+                    <div class="heart">💖</div>
+                </div>
+
+                <p style="margin-top:22px;font-size:13px;opacity:.8">
+                    Nuestro 2026. Nuestra historia. Y todo lo que falta. 🥰
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="navigation" id="navigation" style="display:none">
+        <button class="nav-button" id="prevButton" onclick="previousSlide()">‹</button>
+        <span class="slide-counter" id="slideCounter"></span>
+        <button class="nav-button" id="nextButton" onclick="nextSlide()">›</button>
+    </div>
+
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const music = document.getElementById('wrappedMusic');
+
+let currentSlide = 0;
+let musicPlaying = false;
+
+const progressContainer = document.getElementById('progressContainer');
+
+slides.forEach((_, index) => {
+    const segment = document.createElement('div');
+    segment.className = 'progress-segment';
+    segment.innerHTML = '<div class="progress-fill"></div>';
+    progressContainer.appendChild(segment);
+});
+
+function updateProgress() {
+    const fills = document.querySelectorAll('.progress-fill');
+
+    fills.forEach((fill, index) => {
+        fill.style.width = index < currentSlide ? '100%' :
+                           index === currentSlide ? '100%' : '0%';
+    });
+
+    document.getElementById('slideCounter').textContent =
+        `${currentSlide + 1} / ${slides.length}`;
+
+    document.getElementById('prevButton').disabled = currentSlide === 0;
+    document.getElementById('nextButton').disabled =
+        currentSlide === slides.length - 1;
+}
+
+function showSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+
+    slides[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+
+    updateProgress();
+}
+
+function startWrapped() {
+    // INICIAR LA CANCIÓN AL PRESIONAR EL BOTÓN
+    music.volume = 0.5;
+    music.play()
+        .then(() => {
+            musicPlaying = true;
+            updateMusicButton();
+        })
+        .catch(error => {
+            console.log('No se pudo iniciar la música:', error);
+        });
+
+    document.getElementById('topActions').style.display = 'block';
+    document.getElementById('navigation').style.display = 'flex';
+
+    showSlide(1);
+}
+
+function nextSlide() {
+    if (currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1);
+    }
+}
+
+function previousSlide() {
+    if (currentSlide > 0) {
+        showSlide(currentSlide - 1);
+    }
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play()
+            .then(() => {
+                musicPlaying = true;
+                updateMusicButton();
+            })
+            .catch(error => console.log(error));
+    } else {
+        music.pause();
+        musicPlaying = false;
+        updateMusicButton();
+    }
+}
+
+function updateMusicButton() {
+    document.getElementById('musicButton').textContent =
+        music.paused ? '🔇 Música' : '🔊 Música';
+}
+
+// Navegación con teclado
+document.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') nextSlide();
+    if (event.key === 'ArrowLeft') previousSlide();
+});
+
+// Navegación táctil: deslizar hacia los lados
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.querySelector('.app').addEventListener('touchstart', event => {
+    touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+document.querySelector('.app').addEventListener('touchend', event => {
+    touchEndX = event.changedTouches[0].screenX;
+
+    const difference = touchStartX - touchEndX;
+
+    if (Math.abs(difference) > 60) {
+        if (difference > 0) nextSlide();
+        else previousSlide();
+    }
+}, { passive: true });
+
+// Inicializar barra de progreso
+updateProgress();
+</script>
+
+</body>
+</html>
