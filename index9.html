@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#160d2b">
+<title>La aventura de la mujer increíble 💖</title>
+<style>
+:root{
+ --night:#160d2b;--night2:#21133d;--panel:#2b1b4b;--pink:#ff78b4;
+ --peach:#ffb18d;--lilac:#c1a5ff;--gold:#ffe38a;--white:#fff8fc;
+ --muted:#d7c9e9;--mint:#a7f0d0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--night);color:var(--white);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+body{min-height:100svh;overflow-x:hidden;background:
+ radial-gradient(ellipse at 10% 5%,#57316b88,transparent 35%),
+ radial-gradient(ellipse at 90% 90%,#57305b77,transparent 35%),var(--night)}
+button{font:inherit}
+.app{width:min(100%,560px);min-height:100svh;margin:auto;padding:16px 17px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.72rem;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+.brand{color:var(--pink)}
+.sound{border:1px solid #ffffff28;background:#ffffff10;color:var(--white);border-radius:99px;padding:8px 11px;font-size:.75rem}
+.progress{height:6px;background:#ffffff18;border-radius:9px;margin:12px 0 20px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--peach),var(--gold));transition:width .4s;border-radius:9px}
+.screen{display:none;flex:1;flex-direction:column;animation:appear .38s ease}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:.7rem;color:var(--peach);font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+h1{font-size:clamp(2.45rem,10.5vw,3.8rem);line-height:.98;letter-spacing:-.065em;margin:13px 0;color:#fff}
+h2{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.02;letter-spacing:-.05em;margin:9px 0}
+p{color:var(--muted);line-height:1.55;margin:8px 0}
+.btn{border:0;border-radius:17px;padding:16px 18px;min-height:54px;background:linear-gradient(110deg,var(--pink),var(--peach));color:#35142f;font-weight:950;box-shadow:0 9px 25px #ff78b433;cursor:pointer}
+.btn:active,.choice:active{transform:scale(.98)}
+.btn.alt{background:#ffffff12;border:1px solid #ffffff26;color:var(--white);box-shadow:none}
+.actions{display:grid;gap:10px;margin-top:auto;padding-top:22px}
+.center{text-align:center}
+.card{background:linear-gradient(145deg,#342251,#24183e);border:1px solid #ffffff1c;border-radius:25px;padding:21px;box-shadow:0 20px 55px #0003}
+.hero{height:245px;display:grid;place-items:center;position:relative;margin:4px 0}
+.moon{position:absolute;width:165px;height:165px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1d9,#ffd18d 45%,#e99ac1 75%);box-shadow:0 0 55px #ffc4a955,0 0 100px #c38bff33}
+.avatar{position:relative;z-index:1;width:118px;height:170px;display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 12px 10px #160d2b55);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.hair{position:absolute;top:14px;width:82px;height:84px;background:#39203b;border-radius:48% 48% 43% 43%;z-index:1}
+.face{position:absolute;top:26px;width:66px;height:70px;background:#f3bd9f;border-radius:45% 45% 48% 48%;z-index:2}
+.fringe{position:absolute;top:17px;width:72px;height:32px;background:#39203b;border-radius:55% 55% 25% 15%;z-index:3;transform:rotate(-5deg)}
+.eye{position:absolute;top:54px;width:5px;height:7px;background:#3a253b;border-radius:50%;z-index:4}
+.eye.left{left:42px}.eye.right{right:42px}
+.smile{position:absolute;top:72px;width:17px;height:8px;border-bottom:3px solid #a84e68;border-radius:0 0 20px 20px;z-index:4}
+.body{position:absolute;top:91px;width:90px;height:74px;background:linear-gradient(135deg,#ff79b2,#b68cff);border-radius:28px 28px 18px 18px;z-index:2}
+.heartpin{position:absolute;top:108px;right:19px;z-index:5;font-size:17px}
+.float{position:absolute;font-size:1.3rem;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px) rotate(10deg)}}
+.f1{top:12%;left:11%}.f2{top:13%;right:12%;animation-delay:.8s}.f3{bottom:12%;left:16%;animation-delay:1.2s}.f4{bottom:13%;right:14%;animation-delay:1.7s}
+.scene{position:relative;height:300px;overflow:hidden;border-radius:24px;border:1px solid #ffffff25;background:linear-gradient(#30204d 0%,#513366 56%,#292047 57%,#1c1735 100%);margin-top:10px}
+.scene .hill{position:absolute;bottom:-45px;width:120%;height:130px;left:-10%;background:#34284e;border-radius:50% 50% 0 0}
+.scene .hill.two{bottom:-70px;left:25%;background:#49305d}
+.scene .path{position:absolute;bottom:-20px;left:43%;width:95px;height:160px;background:#856080;border-radius:50% 50% 0 0;transform:rotate(10deg);opacity:.5}
+.scene-avatar{position:absolute;bottom:50px;left:calc(50% - 48px);transform:scale(.77);transform-origin:bottom center;z-index:3}
+.scene-avatar .avatar{animation:none}
+.scene-title{position:absolute;top:17px;left:15px;right:15px;text-align:center;z-index:4;font-weight:900;text-shadow:0 2px 12px #1b1038}
+.pickup{position:absolute;z-index:5;border:0;background:#ffffff12;border-radius:50%;width:53px;height:53px;font-size:1.8rem;box-shadow:0 0 20px #ffe38a55;animation:glow 1.1s infinite alternate;touch-action:manipulation}
+@keyframes glow{to{transform:scale(1.13);box-shadow:0 0 25px #ffe38a99}}
+.pickup:disabled{opacity:.3;animation:none}
+.pickup:nth-of-type(1){left:12%;top:34%}.pickup:nth-of-type(2){right:12%;top:45%}.pickup:nth-of-type(3){left:42%;top:66%}
+.scene-hint{text-align:center;font-size:.83rem}
+.message-icon{font-size:3.2rem;margin-bottom:5px}
+.message{font-size:clamp(1.45rem,6vw,2rem);font-weight:950;line-height:1.16;letter-spacing:-.045em;margin:12px 0;color:white}
+.message-sub{font-size:.96rem}
+.leveldots{display:flex;gap:7px;justify-content:center;margin:12px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff2e}.dot.done{background:var(--gold);box-shadow:0 0 10px #ffe38a}
+.choicegrid{display:grid;gap:10px;margin-top:15px}
+.choice{border:1px solid #ffffff25;background:#ffffff0d;color:white;text-align:left;border-radius:16px;padding:14px;font-weight:750;cursor:pointer}
+.choice.correct{border-color:var(--mint);background:#a7f0d01c}
+.choice.wrong{border-color:#ff8b9a;background:#ff8b9a12}
+.note{font-size:.78rem;color:#bcaed0;text-align:center}
+.final-letter{font-family:Georgia,serif;font-size:1.06rem;line-height:1.7;color:#fff0f6;text-align:left}
+.final-letter strong{color:#ff9bc4}
+.starsky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky-star{position:absolute;color:#fff3b0;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:scale(.7)}}
+.footer{font-size:.7rem;color:#a99bbb;text-align:center;margin-top:16px}
+@media(min-height:760px){.scene{height:350px}.hero{height:275px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+ <div class="top"><span class="brand">✦ UNA AVENTURA PARA TI</span><button class="sound" id="soundBtn" onclick="toggleSound()">♫ Música: apagada</button></div>
+ <div class="progress"><div id="bar"></div></div>
+
+ <section class="screen active" id="welcome">
+  <div class="eyebrow">Un pequeño mundo hecho para ti</div>
+  <h1>Hay alguien que merece recordar lo increíble que es.</h1>
+  <p>Y hoy tiene una aventura esperándola. ¿Lista para descubrirla?</p>
+  <div class="hero">
+   <div class="moon"></div><span class="float f1">✦</span><span class="float f2">♡</span><span class="float f3">✨</span><span class="float f4">🌷</span>
+   <div class="avatar"><div class="hair"></div><div class="face"></div><div class="fringe"></div><i class="eye left"></i><i class="eye right"></i><div class="smile"></div><div class="body"></div><div class="heartpin">💗</div></div>
+  </div>
+  <div class="card center"><b>Tu misión:</b><p style="margin-bottom:0">Explorar, encontrar pequeños tesoros y recordar que eres una mujer extraordinaria.</p></div>
+  <div class="actions"><button class="btn" onclick="begin()">COMENZAR MI AVENTURA ✨</button></div>
+  <div class="footer">Diseñado con amor. Para una persona irrepetible.</div>
+ </section>
+
+ <section class="screen" id="level">
+  <div class="eyebrow" id="levelEyebrow">MUNDO 1 · EL JARDÍN DE TUS LOGROS</div>
+  <h2 id="levelTitle">Un brillo que es solo tuyo</h2>
+  <p id="levelDesc">Encuentra los tres tesoros escondidos en este lugar.</p>
+  <div class="leveldots" id="dots"></div>
+  <div class="scene" id="scene">
+   <div class="starsky" id="sky"></div><div class="scene-title" id="sceneTitle">Cada paso cuenta 🌷</div>
+   <div class="hill"></div><div class="hill two"></div><div class="path"></div>
+   <div class="scene-avatar"><div class="avatar"><div class="hair"></div><div class="face"></div><div class="fringe"></div><i class="eye left"></i><i class="eye right"></i><div class="smile"></div><div class="body"></div><div class="heartpin">💗</div></div></div>
+  </div>
+  <p class="scene-hint" id="sceneHint">Toca los tres tesoros para continuar.</p>
+ </section>
+
+ <section class="screen" id="message">
+  <div class="eyebrow">TESORO ENCONTRADO</div>
+  <div class="card center" style="margin:auto 0">
+   <div class="message-icon" id="mIcon">🌟</div>
+   <div class="mini" style="letter-spacing:.13em;font-size:.68rem">ALGO QUE QUIERO QUE SEPAS</div>
+   <div class="message" id="mTitle"></div>
+   <p class="message-sub" id="mBody"></p>
+  </div>
+  <div class="actions"><button class="btn" onclick="returnToLevel()">GUARDAR EN EL CORAZÓN 💗</button></div>
+ </section>
+
+ <section class="screen" id="quiz">
+  <div class="eyebrow">UNA PAUSA PARA RECORDAR</div>
+  <h2>Una pregunta importante…</h2>
+  <p>Cuando un día no sale como esperabas, ¿eso cambia lo increíble que eres?</p>
+  <div class="choicegrid">
+   <button class="choice" onclick="answer(this,false)">Sí, un día difícil borra todo lo bueno.</button>
+   <button class="choice" onclick="answer(this,true)">No. Mi valor no depende de tener días perfectos. 💗</button>
+   <button class="choice" onclick="answer(this,false)">Solo soy increíble cuando todo me sale bien.</button>
+  </div>
+  <p class="note" id="quizFeedback">Pista: trátate con la misma ternura con la que tratas a quienes quieres.</p>
+ </section>
+
+ <section class="screen" id="ending">
+  <div class="center" style="margin:auto 0">
+   <div class="eyebrow">AVENTURA COMPLETADA</div>
+   <div style="font-size:4.5rem;margin:10px">🏆💖</div>
+   <h1>La protagonista siempre fuiste tú.</h1>
+   <p>Todos estos mundos, estrellas y tesoros solo intentaban mostrarte un poquito de lo que yo veo en ti.</p>
+   <div class="card final-letter">
+    <strong>Mi amor:</strong><br><br>
+    Quiero que sepas que eres una mujer fantástica. Soy tu fan, de verdad. Me encanta verte hacer cosas increíbles, perseguir lo que quieres y seguir adelante incluso cuando las cosas se ponen difíciles.<br><br>
+    No tienes que demostrar nada ni poder con todo para que te admire. También en tus días cansados, en tus dudas y en tus momentos complicados sigues siendo una mujer increíble.<br><br>
+    Y por si no te lo he dicho suficiente: estás guapísima. Me encantas. Me gusta tu sonrisa, tu forma de ser y todas esas pequeñas cosas que te hacen ser tú. <strong>Me gustas más y más cada día.</strong><br><br>
+    Si alguna vez dudas de lo increíble que eres, vuelve aquí. Siempre voy a estar para recordártelo. Porque soy, y voy a seguir siendo, tu fan número uno. ❤️
+   </div>
+  </div>
+  <div class="actions"><button class="btn" onclick="credits()">UN ÚLTIMO SECRETO 🌙</button></div>
+ </section>
+
+ <section class="screen" id="credits">
+  <div class="center" style="margin:auto 0">
+   <div style="font-size:4.2rem">🌙</div>
+   <div class="eyebrow">SECRETO DESBLOQUEADO</div>
+   <h1>Mi lugar favorito…</h1>
+   <p>…no es un mundo de fantasía, ni un lugar lleno de estrellas.</p>
+   <div class="card"><div class="message">Es cualquier lugar en el que pueda verte sonreír. 💗</div><p style="margin-bottom:0">Gracias por existir y por dejarme ser parte de tu historia.</p></div>
+   <p style="color:var(--pink);font-weight:900">Te quiero. Tu fan número uno.</p>
+  </div>
+  <div class="actions"><button class="btn" onclick="restart()">VOLVER A VIVIR LA AVENTURA ↻</button></div>
+ </section>
+</main>
+<script>
+const worlds=[
+ {name:"EL JARDÍN DE TUS LOGROS",title:"Mira todo lo que florece en ti",desc:"A veces avanzas tanto que olvidas mirar lo que ya has conseguido.",scene:"Cada pequeño paso cuenta 🌷",hint:"Busca las tres flores escondidas.",items:["🌷","🌼","🌸"],messages:[
+  ["🌷","Eres una mujer fantástica.","No lo digo porque todo te salga bien. Lo digo porque eres tú, con todo lo que eres."],
+  ["🌟","Haces cosas increíbles.","Quizá para ti algunas parezcan pequeñas, pero yo veo tu esfuerzo y todo lo que eres capaz de hacer."],
+  ["👏","Soy tu fan. Y muchísimo.","Me encanta verte crecer, intentarlo y conseguir cosas. Siempre voy a celebrar tus logros."]
+ ]},
+ {name:"EL BOSQUE DE LA VALENTÍA",title:"Tu fuerza también vive en los días difíciles",desc:"No todos los días son fáciles. Eso no le quita nada a la persona que eres.",scene:"Hasta la noche tiene estrellas ✨",hint:"Encuentra los tres destellos del bosque.",items:["✨","🦋","⭐"],messages:[
+  ["🫶","A pesar de todo, eres increíble.","No tienes que estar bien todo el tiempo. No tienes que poder con todo. Sigues siendo maravillosa."],
+  ["🌈","Admiro mucho tu manera de seguir.","Incluso cuando las cosas se complican, hay algo en ti que merece muchísimo reconocimiento."],
+  ["💌","Ojalá pudieras verte con mis ojos.","Tal vez así entenderías por qué te admiro tanto y por qué me siento tan orgulloso de ti."]
+ ]},
+ {name:"EL CIELO DE LAS COSAS BONITAS",title:"Un último mundo, una verdad enorme",desc:"Hay cosas que no necesitan explicación. Simplemente se sienten.",scene:"Tú haces más bonito mi universo 💫",hint:"Atrapa los últimos tres corazones.",items:["💗","💖","💘"],messages:[
+  ["😍","Estás guapísima.","Y cada día encuentro algo nuevo que me encanta de ti. Tu belleza va mucho más allá de lo que ves en el espejo."],
+  ["💞","Me gustas más y más cada día.","No es costumbre: es que sigo descubriendo razones para enamorarme de ti."],
+  ["🏅","Tu fan número uno tiene algo que decirte…","Nunca dudes de lo especial que eres. Yo voy a seguir echándote porras, incluso en las batallas que nadie más ve."]
+ ]}
+];
+let world=0,found=0,unlocked=0,sound=false,ctx=null,notesTimer=null;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+function progress(){ $('bar').style.width=((world*3+found)/9*100)+'%'}
+function begin(){startMusic();world=0;found=0;startWorld()}
+function startWorld(){
+ const w=worlds[world];found=0;progress();$('levelEyebrow').textContent='MUNDO '+(world+1)+' · '+w.name;
+ $('levelTitle').textContent=w.title;$('levelDesc').textContent=w.desc;$('sceneTitle').textContent=w.scene;$('sceneHint').textContent=w.hint;
+ $('dots').innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+ $('sky').innerHTML='';
+ for(let i=0;i<17;i++){let s=document.createElement('span');s.className='sky-star';s.textContent='✦';s.style.left=Math.random()*96+'%';s.style.top=Math.random()*82+'%';s.style.animationDelay=Math.random()*2+'s';$('sky').appendChild(s)}
+ const scene=$('scene');scene.querySelectorAll('.pickup').forEach(e=>e.remove());
+ const coords=[['12%','34%'],['76%','35%'],['43%','65%']];
+ w.items.forEach((symbol,i)=>{let b=document.createElement('button');b.className='pickup';b.textContent=symbol;b.style.left=coords[i][0];b.style.top=coords[i][1];b.setAttribute('aria-label','Tesoro '+(i+1));b.onclick=()=>collect(b,i);scene.appendChild(b)});
+ $('chapter').textContent='MUNDO '+(world+1)+' / 3';show('level')
+}
+function collect(btn,i){
+ if(btn.disabled)return;btn.disabled=true;found++;$('dots').children[found-1].classList.add('done');progress();
+ const m=worlds[world].messages[i];$('mIcon').textContent=m[0];$('mTitle').textContent=m[1];$('mBody').textContent=m[2];playChime();show('message')
+}
+function returnToLevel(){
+ if(found===3){
+  if(world===0){show('quiz');$('chapter').textContent='UN RECORDATORIO';}
+  else if(world===2){show('ending');$('chapter').textContent='FINAL';celebrate();}
+  else {world++;startWorld()}
+ }else show('level')
+}
+function answer(btn,correct){
+ document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b===btn)b.classList.add(correct?'correct':'wrong')});
+ $('quizFeedback').textContent=correct?'¡Exactamente! Un día difícil no cambia lo valiosa, capaz y maravillosa que eres. 💗':'Piénsalo otra vez: tu valor no desaparece en un día complicado. Inténtalo de nuevo.';
+ if(correct){setTimeout(()=>{world=1;startWorld()},1800)}
+ else setTimeout(()=>{document.querySelectorAll('.choice').forEach(b=>{b.disabled=false;b.classList.remove('wrong')})},1300)
+}
+function credits(){show('credits');$('chapter').textContent='SECRETO'}
+function restart(){world=0;found=0;progress();show('welcome');$('chapter').textContent='PRÓLOGO'}
+function celebrate(){
+ const emojis=['💖','✨','🌸','⭐','💕','🦋'];
+ for(let i=0;i<42;i++){let e=document.createElement('div');e.textContent=emojis[Math.floor(Math.random()*emojis.length)];e.style.cssText=`position:fixed;z-index:20;top:-25px;left:${Math.random()*100}vw;font-size:${15+Math.random()*18}px;pointer-events:none;animation:rain ${2.5+Math.random()*2}s ${Math.random()}s linear forwards`;document.body.appendChild(e);setTimeout(()=>e.remove(),5500)}
+}
+const style=document.createElement('style');style.textContent='@keyframes rain{to{transform:translateY(110svh) rotate(600deg);opacity:0}}';document.head.appendChild(style);
+// Música original sintetizada, sin archivos ni servicios externos. Se inicia tras tocar "comenzar".
+function startMusic(){
+ if(sound)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=ctx||new AC();ctx.resume();sound=true;$('soundBtn').textContent='♫ Música: encendida';
+  const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25];
+  let n=0;
+  const play=()=>{if(!sound||!ctx)return;let t=ctx.currentTime;let osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=melody[n%melody.length];gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.035,t+.08);gain.gain.exponentialRampToValueAtTime(.0001,t+.8);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.85);n++};
+  play();notesTimer=setInterval(play,620);
+ }catch(e){sound=false}
+}
+function toggleSound(){if(sound){sound=false;clearInterval(notesTimer);$('soundBtn').textContent='♫ Música: apagada'}else startMusic()}
+function playChime(){if(!ctx||!sound)return;[523.25,659.25,783.99].forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.08;o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.35)})}
+</script>
+</body>
+</html>
